@@ -22,6 +22,9 @@ public class UserResponseDto {
         this.createdAt = createdAt;
     }
 
+    public UserResponseDto() {
+    }
+
     public Long getUserId() {
         return userId;
     }
