@@ -21,11 +21,11 @@ public class Transaction {
 
     @ManyToOne
     @JoinColumn (name = "sender_wallet_id")
-    private Wallet senderWalletId;
+    private Wallet senderWallet;
 
     @ManyToOne
     @JoinColumn (name = "receiver_wallet_id")
-    private Wallet receiverWalletId;
+    private Wallet receiverWallet;
 
     @Column (nullable = false)
     private BigDecimal amount;
@@ -44,10 +44,10 @@ public class Transaction {
     public Transaction() {
     }
 
-    public Transaction(String referenceNumber, Wallet senderWalletId, Wallet receiverWalletId, BigDecimal amount, TransactionType transactionType, TransactionStatus transactionStatus, LocalDateTime transactionTimestamp) {
+    public Transaction(String referenceNumber, Wallet senderWallet, Wallet receiverWallet, BigDecimal amount, TransactionType transactionType, TransactionStatus transactionStatus, LocalDateTime transactionTimestamp) {
         this.referenceNumber = referenceNumber;
-        this.senderWalletId = senderWalletId;
-        this.receiverWalletId = receiverWalletId;
+        this.senderWallet = senderWallet;
+        this.receiverWallet = receiverWallet;
         this.amount = amount;
         this.transactionType = transactionType;
         this.transactionStatus = transactionStatus;
@@ -66,20 +66,24 @@ public class Transaction {
         this.referenceNumber = referenceNumber;
     }
 
-    public Wallet getSenderWalletId() {
-        return senderWalletId;
+    public void setTransactionId(Long transactionId) {
+        this.transactionId = transactionId;
     }
 
-    public void setSenderWalletId(Wallet senderWalletId) {
-        this.senderWalletId = senderWalletId;
+    public Wallet getSenderWallet() {
+        return senderWallet;
     }
 
-    public Wallet getReceiverWalletId() {
-        return receiverWalletId;
+    public void setSenderWallet(Wallet senderWallet) {
+        this.senderWallet = senderWallet;
     }
 
-    public void setReceiverWalletId(Wallet receiverWalletId) {
-        this.receiverWalletId = receiverWalletId;
+    public Wallet getReceiverWallet() {
+        return receiverWallet;
+    }
+
+    public void setReceiverWallet(Wallet receiverWallet) {
+        this.receiverWallet = receiverWallet;
     }
 
     public BigDecimal getAmount() {
