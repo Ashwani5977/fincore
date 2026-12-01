@@ -183,8 +183,8 @@ public class TransactionServiceImpl implements TransactionService {
         return new TransactionResponseDto(
                 transaction.getTransactionId(),
                 transaction.getReferenceNumber(),
-                transaction.getSenderWallet().getWalletId(),
-                transaction.getReceiverWallet().getWalletId(),
+                transaction.getSenderWallet() == null ? null : transaction.getSenderWallet().getWalletId(),
+                transaction.getReceiverWallet() == null ? null : transaction.getReceiverWallet().getWalletId(),
                 transaction.getAmount(),
                 transaction.getTransactionType(),
                 transaction.getTransactionStatus(),
